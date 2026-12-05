@@ -1,0 +1,9 @@
+services:
+  north-pole-queue:
+    image: rabbitmq:management
+    container_name: "north-pole-queue"
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    env_file:
+      - .env
