@@ -1,0 +1,32 @@
+ktor:
+  deployment:
+    port: 8080
+  application:
+    modules:
+      - com.michaelpfefferconsulting.SerializationKt.configureSerialization
+      - com.michaelpfefferconsulting.RabbitMqKt.configureRabbitmq
+      - com.michaelpfefferconsulting.NorthPoleRoutingKt.configureNorthPoleRouting
+
+rabbitmq:
+  url: amqp://user:password@localhost:5672
+  name: "My Rabbit"
+
+northPole:
+  children:
+    - Anna
+    - Ben
+    - Clara
+    - David
+    - Emma
+    - Michael
+  gifts:
+    - Buch
+    - Spielzeugauto
+    - Puppe
+    - Puzzle
+    - Teddybär
+  specialGifts:
+    - Einhorn
+    - Zeitmaschine
+    - fliegender Schlitten
+    - Weiße Weihnachten
