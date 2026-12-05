@@ -1,5 +1,23 @@
-# Project exclude paths
-/.gradle/
-/build/
-/build/classes/kotlin/main/
-/build/classes/kotlin/test/
+# Gradle and Kotlin build outputs
+.gradle/
+.kotlin/
+build/
+out/
+
+# IntelliJ IDEA local and generated files
+*.iml
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources/
+.idea/dataSources.local.xml
+
+# Logs and JVM crash reports
+*.log
+hs_err_pid*
+replay_pid*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
