@@ -28,38 +28,38 @@ fun Application.configureRabbitmq() {
 
     rabbitmq {
         queueBind {
-            queue = RabbitmqNames.DEAD_LETTER_QUEUE
-            exchange = RabbitmqNames.DEAD_LETTER_EXCHANGE
-            routingKey = RabbitmqNames.DEAD_LETTER_KEY
+            queue = RabbitmqNames.SPECIAL_ELF_REVIEW_DLQ
+            exchange = RabbitmqNames.SPECIAL_ELF_REVIEW_DLX
+            routingKey = RabbitmqNames.SPECIAL_ELF_REVIEW_DEAD_LETTER
             exchangeDeclare {
-                exchange = RabbitmqNames.DEAD_LETTER_EXCHANGE
+                exchange = RabbitmqNames.SPECIAL_ELF_REVIEW_DLX
                 type = "direct"
             }
             queueDeclare {
-                queue = RabbitmqNames.DEAD_LETTER_QUEUE
+                queue = RabbitmqNames.SPECIAL_ELF_REVIEW_DLQ
                 durable = true
             }
         }
     }
 
     for ((queueName, key) in listOf(
-        RabbitmqNames.STANDARD_QUEUE to RabbitmqNames.STANDARD_KEY,
-        RabbitmqNames.EXPRESS_QUEUE to RabbitmqNames.EXPRESS_KEY
+        RabbitmqNames.STANDARD_GIFT_QUEUE to RabbitmqNames.WISH_STANDARD_KEY,
+        RabbitmqNames.EXPRESS_GIFT_QUEUE to RabbitmqNames.WISH_EXPRESS_KEY
     )) {
         rabbitmq {
             queueBind {
                 queue = queueName
-                exchange = RabbitmqNames.SHIPPING_EXCHANGE
+                exchange = RabbitmqNames.GIFT_WISH_EXCHANGE
                 routingKey = key
                 exchangeDeclare {
-                    exchange = RabbitmqNames.SHIPPING_EXCHANGE
+                    exchange = RabbitmqNames.GIFT_WISH_EXCHANGE
                     type = "direct"
                 }
                 queueDeclare {
                     queue = queueName
                     arguments = mapOf(
-                        "x-dead-letter-exchange" to RabbitmqNames.DEAD_LETTER_EXCHANGE,
-                        "x-dead-letter-routing-key" to RabbitmqNames.DEAD_LETTER_KEY
+                        "x-dead-letter-exchange" to RabbitmqNames.SPECIAL_ELF_REVIEW_DLX,
+                        "x-dead-letter-routing-key" to RabbitmqNames.SPECIAL_ELF_REVIEW_DEAD_LETTER
                     )
                 }
             }

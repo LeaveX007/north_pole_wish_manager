@@ -5,7 +5,10 @@ ktor:
     modules:
       - com.michaelpfefferconsulting.SerializationKt.configureSerialization
       - com.michaelpfefferconsulting.RabbitMqKt.configureRabbitmq
-      - com.michaelpfefferconsulting.NorthPoleRoutingKt.configureNorthPoleRouting
+      - com.michaelpfefferconsulting.WishesKt.northPoleRouting
+      - com.michaelpfefferconsulting.SpecialQueueKt.specialQueue
+      - com.michaelpfefferconsulting.ExpressQueueKt.expressQueue
+      - com.michaelpfefferconsulting.StandardQueueKt.standardQueue
 
 rabbitmq:
   url: amqp://user:pass@localhost:5672

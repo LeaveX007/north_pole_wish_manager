@@ -12,7 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.*
 
-fun Application.configureNorthPoleRouting() {
+fun Application.northPoleRouting() {
     val children = environment.config.property("northPole.children").getList()
     val gifts = environment.config.property("northPole.gifts").getList()
     val specialGifts = environment.config.property("northPole.specialGifts").getList()
