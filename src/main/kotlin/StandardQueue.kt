@@ -18,7 +18,8 @@ fun Application.standardQueue() {
                 coroutinePollSize = 100
 
                 deliverCallback<GiftWish> { item ->
-                    println(item.body)
+                    val wish = item.body
+                    println("🎄 Weihnachtswerkstatt: ${wish.childName} wünscht sich ${wish.gift} 🎁 | Wunschzettel: ${wish.eventId} | ${if (wish.isLastMinute) "⏰ Last Minute" else "✨ Rechtzeitig angekommen"}")
                 }
 
                 deliverFailureCallback { message ->

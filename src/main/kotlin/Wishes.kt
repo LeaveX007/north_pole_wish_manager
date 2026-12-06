@@ -9,8 +9,10 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.*
+import kotlin.time.Duration.Companion.seconds
 
 fun Application.northPoleRouting() {
     val children = environment.config.property("northPole.children").getList()
@@ -23,6 +25,7 @@ fun Application.northPoleRouting() {
                 val scope = CoroutineScope(Dispatchers.Default)
                 scope.launch {
                     repeat(times) {
+                        delay(2.seconds)
                         val eventId = UUID.randomUUID().toString()
                         val isLastMinute = kotlin.random.Random.nextBoolean()
                         val isSpecial = kotlin.random.Random.nextBoolean()
@@ -46,7 +49,7 @@ fun Application.northPoleRouting() {
                                 wish
                             }
                         }
-                        log.info("Gesendet: $wish")
+                        log.info("🎄 ${wish.childName} wünscht sich ${wish.gift} 🎁 | Wunschzettel: ${wish.eventId} | ${if (wish.isLastMinute) "⏰ Last Minute" else "✨ Rechtzeitig angekommen"}")
                     }
                 }
                 call.respond(HttpStatusCode.OK)

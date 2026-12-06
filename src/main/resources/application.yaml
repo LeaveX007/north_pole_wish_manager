@@ -3,6 +3,7 @@ ktor:
     port: 8080
   application:
     modules:
+      - com.michaelpfefferconsulting.MainKt.northPoleWelcome
       - com.michaelpfefferconsulting.SerializationKt.configureSerialization
       - com.michaelpfefferconsulting.RabbitMqKt.configureRabbitmq
       - com.michaelpfefferconsulting.WishesKt.northPoleRouting
