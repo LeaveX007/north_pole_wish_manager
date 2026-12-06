@@ -19,12 +19,12 @@ fun Application.specialQueue() {
 
                 deliverCallback<GiftWish> { item ->
                     val wish = item.body
-                    println("🧝 Wichtelprüfung: ${wish.childName} wünscht sich ${wish.gift} 🎁 | Wunschzettel: ${wish.eventId} | ${if (wish.isLastMinute) "⏰ Last Minute" else "✨ Rechtzeitig angekommen"}")
+                    log.info(wish.toLogMessage("🧝 Wichtelprüfung"))
                 }
 
                 deliverFailureCallback { message ->
-                    log.info(
-                        "Received undeliverable message (deserialization failed): ${message.body.toString(Charsets.UTF_8)}"
+                    log.warn(
+                        "Wichtelprüfung | Nachricht konnte nicht deserialisiert werden: {}", message.body.toString(Charsets.UTF_8)
                     )
                 }
             }

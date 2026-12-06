@@ -49,7 +49,7 @@ fun Application.northPoleRouting() {
                                 wish
                             }
                         }
-                        log.info("🎄 ${wish.childName} wünscht sich ${wish.gift} 🎁 | Wunschzettel: ${wish.eventId} | ${if (wish.isLastMinute) "⏰ Last Minute" else "✨ Rechtzeitig angekommen"}")
+                        log.info(wish.toLogMessage("Wunsch versendet"))
                     }
                 }
                 call.respond(HttpStatusCode.OK)
