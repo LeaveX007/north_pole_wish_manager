@@ -7,30 +7,7 @@ ktor:
       - com.michaelpfefferconsulting.SerializationKt.configureSerialization
       - com.michaelpfefferconsulting.RabbitMqKt.configureRabbitmq
       - com.michaelpfefferconsulting.WishesKt.northPoleRouting
-      - com.michaelpfefferconsulting.SpecialQueueKt.specialQueue
-      - com.michaelpfefferconsulting.ExpressQueueKt.expressQueue
-      - com.michaelpfefferconsulting.StandardQueueKt.standardQueue
 
 rabbitmq:
   url: amqp://user:pass@localhost:5672
   name: "My Rabbit"
-
-northPole:
-  children:
-    - Anna
-    - Ben
-    - Clara
-    - David
-    - Emma
-    - Michael
-  gifts:
-    - Buch
-    - Spielzeugauto
-    - Puppe
-    - Puzzle
-    - Teddybär
-  specialGifts:
-    - Einhorn
-    - Zeitmaschine
-    - fliegender Schlitten
-    - Weiße Weihnachten

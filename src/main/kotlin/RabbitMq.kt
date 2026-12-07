@@ -1,6 +1,7 @@
 package com.michaelpfefferconsulting
 
 import io.github.damir.denis.tudor.ktor.server.rabbitmq.RabbitMQ
+import io.github.damir.denis.tudor.ktor.server.rabbitmq.dsl.basicNack
 import io.github.damir.denis.tudor.ktor.server.rabbitmq.dsl.exchangeDeclare
 import io.github.damir.denis.tudor.ktor.server.rabbitmq.dsl.queueBind
 import io.github.damir.denis.tudor.ktor.server.rabbitmq.dsl.queueDeclare
@@ -28,41 +29,52 @@ fun Application.configureRabbitmq() {
 
     rabbitmq {
         queueBind {
-            queue = RabbitmqNames.SPECIAL_ELF_REVIEW_DLQ
-            exchange = RabbitmqNames.SPECIAL_ELF_REVIEW_DLX
-            routingKey = RabbitmqNames.SPECIAL_ELF_REVIEW_DEAD_LETTER
+            exchange = RabbitmqNames.GIFT_EXCHANGE
+            queue = RabbitmqNames.STANDARD_GIFT_QUEUE
+            routingKey = RabbitmqNames.WISH_STANDARD_KEY
             exchangeDeclare {
-                exchange = RabbitmqNames.SPECIAL_ELF_REVIEW_DLX
+                exchange = RabbitmqNames.GIFT_EXCHANGE
                 type = "direct"
             }
             queueDeclare {
-                queue = RabbitmqNames.SPECIAL_ELF_REVIEW_DLQ
+                queue = RabbitmqNames.STANDARD_GIFT_QUEUE
+                durable = true
+                arguments = mapOf(
+                    "x-dead-letter-exchange" to RabbitmqNames.NORTHPOLE_EXCHANGE,
+                    "x-dead-letter-routing-key" to "dlq-dlx"
+                )
+            }
+        }
+        queueBind {
+            exchange = RabbitmqNames.GIFT_EXCHANGE
+            queue = RabbitmqNames.EXPRESS_GIFT_QUEUE
+            routingKey = RabbitmqNames.WISH_EXPRESS_KEY
+            queueDeclare {
+                queue = RabbitmqNames.EXPRESS_GIFT_QUEUE
+                durable = true
+                arguments = mapOf(
+                    "x-dead-letter-exchange" to RabbitmqNames.NORTHPOLE_EXCHANGE,
+                    "x-dead-letter-routing-key" to "dlq-dlx"
+                )
+            }
+        }
+        queueBind {
+            exchange = RabbitmqNames.NORTHPOLE_EXCHANGE
+            queue = RabbitmqNames.SPECIAL_ELF_REVIEW_QUEUE
+            routingKey = "dlq-dlx"
+            exchangeDeclare {
+                exchange = RabbitmqNames.NORTHPOLE_EXCHANGE
+                type = "direct"
+            }
+            queueDeclare {
+                queue = RabbitmqNames.SPECIAL_ELF_REVIEW_QUEUE
                 durable = true
             }
         }
+
+        expressConsumer()
+        specialConsumer()
+        standardConsumer()
     }
 
-    for ((queueName, key) in listOf(
-        RabbitmqNames.STANDARD_GIFT_QUEUE to RabbitmqNames.WISH_STANDARD_KEY,
-        RabbitmqNames.EXPRESS_GIFT_QUEUE to RabbitmqNames.WISH_EXPRESS_KEY
-    )) {
-        rabbitmq {
-            queueBind {
-                queue = queueName
-                exchange = RabbitmqNames.GIFT_WISH_EXCHANGE
-                routingKey = key
-                exchangeDeclare {
-                    exchange = RabbitmqNames.GIFT_WISH_EXCHANGE
-                    type = "direct"
-                }
-                queueDeclare {
-                    queue = queueName
-                    arguments = mapOf(
-                        "x-dead-letter-exchange" to RabbitmqNames.SPECIAL_ELF_REVIEW_DLX,
-                        "x-dead-letter-routing-key" to RabbitmqNames.SPECIAL_ELF_REVIEW_DEAD_LETTER
-                    )
-                }
-            }
-        }
-    }
 }

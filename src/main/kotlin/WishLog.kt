@@ -1,5 +1,5 @@
 package com.michaelpfefferconsulting
 
-fun GiftWish.toLogMessage(stage: String): String =
-    "🎄 $stage | Kind: $childName | Geschenk: $gift | Wunschzettel: ${eventId ?: "unbekannt"} | " +
+fun Wish.toLogMessage(stage: String): String =
+    "🎄 $stage | Kind: $childName | Geschenk: $gift | Wunschzettel: $eventId | " +
         "Zeitpunkt: ${if (isLastMinute) "⏰ Last Minute" else "✨ Rechtzeitig"}"
