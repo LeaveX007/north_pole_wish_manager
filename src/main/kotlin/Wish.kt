@@ -9,5 +9,5 @@ data class Wish(
     val childName: String,
     val gift: String,
     @SerialName("is_last_minute")
-    val isLastMinute: Boolean
+    val isLastMinute: Boolean = false
 )

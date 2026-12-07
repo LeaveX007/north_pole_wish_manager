@@ -3,8 +3,7 @@ Content-Type: application/json
 
 {
   "child_name": "Martin",
-  "gift": "Roboter",
-  "is_last_minute": false
+  "gift": "Einhorn"
 }
 ###
 POST http://127.0.0.1:8080/wish
@@ -12,7 +11,7 @@ Content-Type: application/json
 
 {
   "child_name": "Michael",
-  "gift": "Lego",
+  "gift": "Esel",
   "is_last_minute": true
 }
 ###
@@ -21,6 +20,64 @@ Content-Type: application/json
 
 {
   "child_name": "Michael",
-  "gift": "Weisse Weihnachten",
+  "gift": "Lego"
+}
+###
+POST http://127.0.0.1:8080/wish
+Content-Type: application/json
+
+{
+  "child_name": "Emma",
+  "gift": "Puppe"
+}
+###
+POST http://127.0.0.1:8080/wish
+Content-Type: application/json
+
+{
+  "child_name": "Noah",
+  "gift": "Fahrrad",
   "is_last_minute": true
+}
+###
+POST http://127.0.0.1:8080/wish
+Content-Type: application/json
+
+{
+  "child_name": "Mia",
+  "gift": "Malset"
+}
+###
+POST http://127.0.0.1:8080/wish
+Content-Type: application/json
+
+{
+  "child_name": "Paul",
+  "gift": "Spielzeugbahn",
+  "is_last_minute": true
+}
+###
+POST http://127.0.0.1:8080/wish
+Content-Type: application/json
+
+{
+  "child_name": "Lena",
+  "gift": "Buch"
+}
+###
+POST http://127.0.0.1:8080/wish
+Content-Type: application/json
+
+{
+  "child_name": "Ben",
+  "gift": "Fußball",
+  "is_last_minute": true
+}
+###
+POST http://127.0.0.1:8080/wish
+Content-Type: application/json
+
+{
+  "child_name": "Sophie",
+  "gift": "Brettspiel"
 }

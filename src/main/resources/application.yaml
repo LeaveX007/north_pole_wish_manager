@@ -11,3 +11,9 @@ ktor:
 rabbitmq:
   url: amqp://user:pass@localhost:5672
   name: "My Rabbit"
+
+gifts:
+  special:
+    - Esel
+    - Weisse Weihnachten
+    - Einhorn

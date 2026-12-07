@@ -9,6 +9,7 @@ import io.ktor.server.application.*
 import kotlinx.coroutines.Dispatchers
 
 fun Application.standardConsumer() {
+    val specialGifts = environment.config.property("gifts.special").getList().toSet()
     rabbitmq {
         basicConsume {
             autoAck = false
@@ -18,7 +19,7 @@ fun Application.standardConsumer() {
 
             deliverCallback<Wish> { item ->
                 val wish = item.body
-                if (wish.gift == "Esel") {
+                if (wish.gift in specialGifts) {
                     basicNack {
                         deliveryTag = item.envelope.deliveryTag
                         requeue = false
