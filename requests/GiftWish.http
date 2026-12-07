@@ -2,17 +2,15 @@ POST http://127.0.0.1:8080/wish
 Content-Type: application/json
 
 {
-  "event_id": "123",
   "child_name": "Martin",
   "gift": "Roboter",
-  "is_last_minute": true
+  "is_last_minute": false
 }
 ###
 POST http://127.0.0.1:8080/wish
 Content-Type: application/json
 
 {
-  "event_id": "123",
   "child_name": "Michael",
   "gift": "Lego",
   "is_last_minute": true
@@ -22,8 +20,7 @@ POST http://127.0.0.1:8080/wish
 Content-Type: application/json
 
 {
-  "event_id": "123",
   "child_name": "Michael",
   "gift": "Weisse Weihnachten",
-  "is_last_minute": false
+  "is_last_minute": true
 }

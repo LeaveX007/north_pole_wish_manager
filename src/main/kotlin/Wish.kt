@@ -5,8 +5,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Wish(
-    @SerialName("event_id")
-    val eventId: String,
     @SerialName("child_name")
     val childName: String,
     val gift: String,
