@@ -16,7 +16,7 @@ fun Application.specialConsumer() {
 
             deliverCallback<Wish> { item ->
                 val wish = item.body
-                log.info(wish.toLogMessage("Wichtelprüfung"))
+                log.info(wish.toLogMessage("Wichtelpruefung"))
             }
 
             deliverFailureCallback { message ->
