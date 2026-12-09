@@ -20,7 +20,7 @@ fun Application.northPoleRouting() {
                     else -> RabbitmqNames.WISH_STANDARD_KEY
                 }
                 basicPublish {
-                    exchange = RabbitmqNames.GIFT_EXCHANGE
+                    exchange = RabbitmqNames.WISH_EXCHANGE
                     routingKey = exchangeName
                     properties = basicProperties {
                         correlationId = "jetbrains"

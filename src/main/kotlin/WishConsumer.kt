@@ -8,7 +8,7 @@ import io.github.damir.denis.tudor.ktor.server.rabbitmq.rabbitMQ
 import io.ktor.server.application.*
 import kotlinx.coroutines.Dispatchers
 
-fun Application.giftConsumer(queueName: String, logName: String, failureLogName: String) {
+fun Application.wishConsumer(queueName: String, logName: String, failureLogName: String) {
     val specialGifts = environment.config.property("gifts.special").getList().toSet()
     rabbitmq {
         basicConsume {

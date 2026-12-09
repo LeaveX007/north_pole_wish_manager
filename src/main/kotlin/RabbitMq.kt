@@ -1,7 +1,6 @@
 package com.michaelpfefferconsulting
 
 import io.github.damir.denis.tudor.ktor.server.rabbitmq.RabbitMQ
-import io.github.damir.denis.tudor.ktor.server.rabbitmq.dsl.basicNack
 import io.github.damir.denis.tudor.ktor.server.rabbitmq.dsl.exchangeDeclare
 import io.github.damir.denis.tudor.ktor.server.rabbitmq.dsl.queueBind
 import io.github.damir.denis.tudor.ktor.server.rabbitmq.dsl.queueDeclare
@@ -29,15 +28,15 @@ fun Application.configureRabbitmq() {
 
     rabbitmq {
         queueBind {
-            exchange = RabbitmqNames.GIFT_EXCHANGE
-            queue = RabbitmqNames.STANDARD_GIFT_QUEUE
+            exchange = RabbitmqNames.WISH_EXCHANGE
+            queue = RabbitmqNames.STANDARD_WISH_QUEUE
             routingKey = RabbitmqNames.WISH_STANDARD_KEY
             exchangeDeclare {
-                exchange = RabbitmqNames.GIFT_EXCHANGE
+                exchange = RabbitmqNames.WISH_EXCHANGE
                 type = "direct"
             }
             queueDeclare {
-                queue = RabbitmqNames.STANDARD_GIFT_QUEUE
+                queue = RabbitmqNames.STANDARD_WISH_QUEUE
                 durable = true
                 arguments = mapOf(
                     "x-dead-letter-exchange" to RabbitmqNames.NORTHPOLE_EXCHANGE,
@@ -46,11 +45,11 @@ fun Application.configureRabbitmq() {
             }
         }
         queueBind {
-            exchange = RabbitmqNames.GIFT_EXCHANGE
-            queue = RabbitmqNames.EXPRESS_GIFT_QUEUE
+            exchange = RabbitmqNames.WISH_EXCHANGE
+            queue = RabbitmqNames.EXPRESS_WISH_QUEUE
             routingKey = RabbitmqNames.WISH_EXPRESS_KEY
             queueDeclare {
-                queue = RabbitmqNames.EXPRESS_GIFT_QUEUE
+                queue = RabbitmqNames.EXPRESS_WISH_QUEUE
                 durable = true
                 arguments = mapOf(
                     "x-dead-letter-exchange" to RabbitmqNames.NORTHPOLE_EXCHANGE,

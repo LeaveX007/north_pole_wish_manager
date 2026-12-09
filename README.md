@@ -1,35 +1,62 @@
-# weihnachtsmanager
+# Weihnachtsmanager
 
-This project was created using the [Ktor Project Generator](https://start.ktor.io).
+Der Weihnachtsmanager nimmt Geschenkewünsche über eine HTTP-Schnittstelle entgegen und verteilt sie über RabbitMQ an die Weihnachtswerkstatt, den Rentier-Express oder die Wichtelprüfung. Der Dienst basiert auf Kotlin und Ktor.
 
-Here are some useful links to get you started:
+## Voraussetzungen
 
-* [Ktor Documentation](https://ktor.io/docs/home.html)
-* [Ktor GitHub page](https://github.com/ktorio/ktor)
-* [Ktor Slack chat](https://app.slack.com/client/T09229ZC6/C0A974TJ9). [Request an invite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up).
+- JDK 21
+- Docker mit Docker Compose für RabbitMQ
 
-## Features
+## Starten
 
-Here's a list of features included in this project:
+Im Projektverzeichnis zuerst RabbitMQ starten:
 
-| Name                                                                                  | Description                                                                        |
-|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| [Content Negotiation](https://start.ktor.io/p/io.ktor/server-content-negotiation)     | Provides automatic content conversion according to Content-Type and Accept headers |
-| [kotlinx.serialization](https://start.ktor.io/p/io.ktor/server-kotlinx-serialization) | Handles JSON serialization using kotlinx.serialization library                     |
-
-## Building & Running
-
-To build or run the project, use one of the following tasks:
-
-| Task              | Description       |
-|-------------------|-------------------|
-| `./gradlew test`  | Run the tests     |
-| `./gradlew build` | Build the project |
-| `./gradlew run`   | Run the server    |
-
-If the server starts successfully, you'll see the following output:
-
+```shell
+docker compose -f docker/docker-compose.yaml up -d
 ```
-2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
-2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
+
+Anschließend den Server über den Gradle Wrapper starten:
+
+```shell
+./gradlew run
 ```
+
+Unter Windows lautet der Befehl `.\gradlew.bat run`. Der Server ist unter `http://localhost:8080` erreichbar. RabbitMQ verwendet Port `5672`; die Verwaltungsoberfläche ist unter `http://localhost:15672` mit Benutzer `user` und Passwort `pass` erreichbar. Diese Zugangsdaten sind für die lokale Entwicklung in `docker/.env` und `src/main/resources/application.yaml` hinterlegt.
+
+Zum Stoppen von RabbitMQ:
+
+```shell
+docker compose -f docker/docker-compose.yaml down
+```
+
+## Geschenkewunsch senden
+
+`POST /wish` erwartet JSON mit `child_name` und `gift`. Das optionale Feld `is_last_minute` ist standardmäßig `false`.
+
+```http
+POST http://localhost:8080/wish
+Content-Type: application/json
+
+{
+  "child_name": "Noah",
+  "gift": "Fahrrad",
+  "is_last_minute": true
+}
+```
+
+Nach dem Veröffentlichen der Nachricht antwortet der Dienst mit HTTP `200 OK`. Weitere Beispiele stehen in `requests/Wishes.http`.
+
+## Verarbeitung
+
+Der direkte Exchange `gift-exchange` leitet normale Wünsche mit dem Routing-Key `wish.standard` an `standard-gift-queue` und Last-Minute-Wünsche mit `wish.express` an `express-gift-queue`. Die jeweiligen Consumer protokollieren die Verarbeitung.
+
+Geschenke aus der Liste `gifts.special` in `src/main/resources/application.yaml` werden von diesen Consumern abgelehnt und über den Dead-Letter-Exchange `northpole-dlx` an `special-elf-review-dlq` weitergeleitet. Der Wichtelprüfung-Consumer protokolliert sie. Dort sind zunächst `Esel`, `Weisse Weihnachten` und `Einhorn` als Sonderwünsche konfiguriert.
+
+## Build und Tests
+
+```shell
+./gradlew build
+./gradlew test
+```
+
+Unter Windows entsprechend `.\gradlew.bat build` beziehungsweise `.\gradlew.bat test` verwenden.
