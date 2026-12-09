@@ -48,6 +48,8 @@ Nach dem Veröffentlichen der Nachricht antwortet der Dienst mit HTTP `200 OK`. 
 
 ## Verarbeitung
 
+<img src="img/WishFlow.png" alt="Ablauf der Wunschverarbeitung" style="background-color: white;">
+
 Der direkte Exchange `gift-exchange` leitet normale Wünsche mit dem Routing-Key `wish.standard` an `standard-gift-queue` und Last-Minute-Wünsche mit `wish.express` an `express-gift-queue`. Die jeweiligen Consumer protokollieren die Verarbeitung.
 
 Geschenke aus der Liste `gifts.special` in `src/main/resources/application.yaml` werden von diesen Consumern abgelehnt und über den Dead-Letter-Exchange `northpole-dlx` an `special-elf-review-dlq` weitergeleitet. Der Wichtelprüfung-Consumer protokolliert sie. Dort sind zunächst `Esel`, `Weisse Weihnachten` und `Einhorn` als Sonderwünsche konfiguriert.
