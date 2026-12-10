@@ -19,7 +19,7 @@ fun Application.wishConsumer(queueName: String, logName: String, failureLogName:
 
             deliverCallback<Wish> { item ->
                 val wish = item.body
-                if (wish.gift in specialGifts) {
+                if (wish.wish in specialGifts) {
                     basicNack {
                         deliveryTag = item.envelope.deliveryTag
                         requeue = false

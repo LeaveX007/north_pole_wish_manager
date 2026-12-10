@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 data class Wish(
     @SerialName("child_name")
     val childName: String,
-    val gift: String,
+    val wish: String,
     @SerialName("is_last_minute")
     val isLastMinute: Boolean = false
 )
