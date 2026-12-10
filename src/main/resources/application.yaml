@@ -12,7 +12,7 @@ rabbitmq:
   url: amqp://user:pass@localhost:5672
   name: "My Rabbit"
 
-gifts:
+wishes:
   special:
     - Esel
     - Weisse Weihnachten
